@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Різдвяна кав'ярня «Два корені» · тренажер ZNOHUB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--blue:#0A1EF5;--blue2:#0476F3;--sky:#E6F2FF;--line:#A7CDFD;--pill:#CDE4FD;--cream:#FFF6DD;--creamline:#E7C98A;--ink:#0E1424;--muted:#4A5675;--ok:#1F9D55;--okbg:#E7F7EE;--bad:#C2410C;--badbg:#FFF1E8;color-scheme:light only}
+*{box-sizing:border-box}
+html,body{margin:0;background:#F4F8FF;color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100vh;background:radial-gradient(circle at 10% 0%,#FFFFFF 0,#F4F8FF 40%) fixed}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#CDE4FD;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(105vh)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}.cupfill{transition:none!important}}
+.wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:14px 14px 40px}
+.garland{display:block;width:100%;height:30px}
+.top{display:flex;align-items:center;gap:10px;background:var(--pill);border-radius:999px;padding:8px 16px;margin-top:4px;flex-wrap:wrap}
+.dots{display:flex;gap:5px}.dots span{width:10px;height:10px;border-radius:50%;display:block}
+.brand{font-weight:800;letter-spacing:-.3px}
+.stats{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:#FFFFFF;border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px}
+.banner{margin-top:10px;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#FFFFFF;border-radius:20px;padding:16px 22px;position:relative;overflow:hidden}
+.banner small{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;opacity:.9}
+.banner h1{margin:4px 0 0;font-size:clamp(22px,4.2vw,32px);line-height:1.1}
+.banner p{margin:6px 0 0;opacity:.92;max-width:560px}
+.banner svg.flakes{position:absolute;right:8px;top:0;opacity:.28}
+.card{background:#FFFFFF;border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}
+.scene{margin-top:12px;background:linear-gradient(#FFFFFF,#F7FAFF);border:1.5px solid var(--line);border-radius:18px;padding:10px;overflow:hidden}
+.scene svg{display:block;width:100%;height:auto}
+.shifts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+.shift{background:#FFFFFF;border:1.5px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.shift h3{margin:0;font-size:18px;color:var(--blue)}
+.shift p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
+.shift .done{font-size:13px;font-weight:700;color:var(--ok)}
+.btn{appearance:none;border:0;border-radius:14px;background:var(--blue);color:#FFFFFF;font:inherit;font-weight:700;font-size:16px;padding:12px 18px;cursor:pointer;min-height:46px}
+.btn:hover{background:#0716C4}
+.btn.ghost{background:var(--sky);color:var(--blue)}
+.btn.ghost:hover{background:var(--pill)}
+.btn.cream{background:var(--cream);color:var(--ink);border:1.5px solid var(--creamline)}
+.btn:disabled{opacity:.5;cursor:default}
+.play{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:12px;margin-top:12px}
+@media (max-width:680px){.play{grid-template-columns:1fr}.guest{flex-direction:row!important;align-items:center}.guest svg.av{width:96px!important}}
+.guest{background:#FFFFFF;border:1.5px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.guest .name{font-weight:800;font-size:17px}
+.guest .order{background:var(--cream);border:1.5px solid var(--creamline);border-radius:12px;padding:6px 10px;font-size:14px}
+.progress{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.progress span{width:14px;height:14px;border-radius:50%;background:var(--sky);border:1.5px solid var(--line)}
+.progress span.ok{background:var(--ok);border-color:var(--ok)}
+.progress span.bad{background:#F59E0B;border-color:#F59E0B}
+.progress span.now{border-color:var(--blue);box-shadow:0 0 0 3px var(--pill)}
+.task{background:#FFFFFF;border:1.5px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.bubble{background:var(--sky);border-radius:14px;padding:12px 14px;line-height:1.55;font-size:16.5px}
+.tag{display:inline-block;background:var(--pill);color:var(--blue);font-weight:700;font-size:12px;border-radius:999px;padding:3px 10px;margin-bottom:6px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:480px){.opts{grid-template-columns:1fr}}
+.opt{appearance:none;font:inherit;font-size:16.5px;text-align:left;background:#FFFFFF;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;color:var(--ink);min-height:52px;display:flex;align-items:center;gap:10px}
+.opt b.l{flex:none;width:26px;height:26px;border-radius:8px;background:var(--sky);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:13px}
+.opt:hover:not(:disabled){border-color:var(--blue);background:#FAFCFF}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.numrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.numrow label{font-weight:600}
+.numrow input{font:inherit;font-size:18px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;width:160px;color:var(--ink);background:#FFFFFF}
+.numrow input:focus{outline:3px solid var(--pill);border-color:var(--blue)}
+.unit{color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hintbox{background:var(--cream);border:1.5px solid var(--creamline);border-radius:14px;padding:10px 14px;line-height:1.5}
+.fb{border-radius:14px;padding:12px 14px;line-height:1.55}
+.fb.ok{background:var(--okbg);border:1.5px solid #9AD8B4}
+.fb.bad{background:var(--badbg);border:1.5px solid #F5B48C}
+.fb h4{margin:0 0 4px;font-size:16px}
+.f{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-size:1.1em;white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 2px;font-family:"Cambria Math","STIX Two Math","Times New Roman",serif}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+sup,sub{font-size:.7em;line-height:0}
+.res{text-align:center}
+.res h2{margin:6px 0;color:var(--blue);font-size:clamp(22px,4vw,30px)}
+.stars{display:flex;justify-content:center;gap:6px;margin:6px 0}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.stat{background:var(--sky);border-radius:14px;padding:10px}
+.stat b{display:block;font-size:24px;color:var(--blue)}
+.foot{margin-top:18px;text-align:center;color:var(--muted);font-size:13px}
+.hidden{display:none!important}
+body.playing .banner,body.playing .scene{display:none}
+.cupfill{transition:height .8s ease,y .8s ease}
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<div class="wrap">
+  <svg class="garland" viewBox="0 0 900 30" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 4 Q75 26 150 4 Q225 26 300 4 Q375 26 450 4 Q525 26 600 4 Q675 26 750 4 Q825 26 900 4" fill="none" stroke="#A7CDFD" stroke-width="1.5"/>
+    <g id="bulbs"></g>
+  </svg>
+  <div class="top">
+    <div class="dots"><span style="background:#FF5F57"></span><span style="background:#FEBC2E"></span><span style="background:#28C840"></span></div>
+    <span class="brand">zn<span style="color:var(--blue)">o</span>hub.</span>
+    <div class="stats">
+      <span class="chip" title="Чайові"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#FEBC2E"/><circle cx="12" cy="12" r="6" fill="none" stroke="#C98A0C" stroke-width="1.6"/></svg><span id="coins">0</span></span>
+      <span class="chip" title="Зірки"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z" fill="#0A1EF5"/></svg><span id="starsTotal">0</span> / 9</span>
+    </div>
+  </div>
+
+  <div class="banner">
+    <svg class="flakes" width="220" height="90" viewBox="0 0 210 80" fill="none" stroke="#FFFFFF" stroke-linecap="round" aria-hidden="true"><g stroke-width="2"><path d="M40 14v28M28 21l24 14M28 35l24-14"/></g><g stroke-width="1.6"><path d="M110 40v20M101 45l18 10M101 55l18-10"/></g><g stroke-width="2.2"><path d="M172 8v34M157 16l30 18M157 34l30-18M172 14l-4-4M172 14l4-4M172 36l-4 4M172 36l4 4"/></g></svg>
+    <small>Тренажер · Вієта і задачі на рух</small>
+    <h1>Різдвяна кав'ярня «Два корені»</h1>
+    <p>Гості замовляють напої, але розплачуються задачками. Розв'язуй, отримуй чайові й прикрашай кав'ярню до свят.</p>
+  </div>
+
+  <div class="scene"><svg id="scene" viewBox="0 0 860 170" role="img" aria-label="Кав'ярня: прилавок і прикраси"></svg></div>
+
+  <!-- START -->
+  <section id="start">
+    <div class="shifts" id="shiftCards"></div>
+    <div class="card" style="background:var(--cream);border-color:var(--creamline)">
+      <b>Як грати.</b> На кожній зміні 6 гостей. Правильна відповідь: <b>+10</b> чайових, а з підказкою <b>+6</b>. Після кожної відповіді буде короткий розбір. За зміну можна отримати до трьох зірок, а кожна завершена зміна додає кав'ярні нову прикрасу.
+    </div>
+  </section>
+
+  <!-- PLAY -->
+  <section id="play" class="hidden">
+    <div class="play">
+      <div class="guest">
+        <svg class="av" id="avatar" width="150" viewBox="0 0 160 170" aria-hidden="true"></svg>
+        <div>
+          <div class="name" id="gName"></div>
+          <div class="order" id="gOrder"></div>
+        </div>
+        <svg width="70" viewBox="0 0 70 70" aria-hidden="true" id="cup"></svg>
+        <div class="progress" id="prog"></div>
+      </div>
+      <div class="task">
+        <div class="bubble"><span class="tag" id="tTag"></span><div id="tQ"></div></div>
+        <div id="answer"></div>
+        <div id="hintBox" class="hintbox hidden"></div>
+        <div id="fb" class="fb hidden"></div>
+        <div class="row">
+          <button class="btn cream" id="hintBtn" type="button">Підказка (−4 чайових)</button>
+          <button class="btn hidden" id="nextBtn" type="button">Наступний гість →</button>
+          <button class="btn ghost" id="quitBtn" type="button" style="margin-left:auto">До меню змін</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="hidden">
+    <div class="card res">
+      <div class="tag" id="rTag"></div>
+      <h2 id="rTitle"></h2>
+      <div class="stars" id="rStars"></div>
+      <div class="grid3">
+        <div class="stat"><b id="rOk">0</b>правильних замовлень</div>
+        <div class="stat"><b id="rCoins">0</b>чайових за зміну</div>
+        <div class="stat"><b id="rHints">0</b>підказок</div>
+      </div>
+      <p id="rText" style="color:var(--muted);margin:0 0 14px"></p>
+      <div class="row" style="justify-content:center">
+        <button class="btn" id="againBtn" type="button">Ще раз цю зміну</button>
+        <button class="btn ghost" id="menuBtn" type="button">До меню змін</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">Тренажер від кураторки ZNOHUB · омріяні бали ближче з кожним гостем</div>
+</div>
+
+<script>
+const F=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const M=s=>`<span class="f">${s}</span>`;
+const x='<i>x</i>', x1='<i>x</i><sub>1</sub>', x2='<i>x</i><sub>2</sub>';
+
+const VIETA=[
+ {t:'mc',q:`Знайди корені рівняння ${M(`${x}<sup>2</sup> − 9${x} + 20 = 0`)}`,opts:['4 і 5','−4 і −5','2 і 10','−4 і 5'],a:0,
+  hint:`Шукай два числа: добуток <b>20</b>, сума <b>9</b>.`,sol:`Добуток 20, сума 9. Пари: 1·20, 2·10, <b>4·5</b>. Сума 4 + 5 = 9 ✓. Корені <b>4 і 5</b>.`},
+ {t:'mc',q:`Знайди корені рівняння ${M(`${x}<sup>2</sup> + 2${x} − 15 = 0`)}`,opts:['3 і −5','−3 і 5','3 і 5','−3 і −5'],a:0,
+  hint:`Добуток −15 — знаки різні. Сума −2 — більший за модулем корінь від'ємний.`,sol:`Добуток −15, сума −2. Пара 3 і 5, більше число з мінусом: <b>3 і −5</b>. Перевірка: 3 + (−5) = −2 ✓.`},
+ {t:'mc',q:`Знайди корені рівняння ${M(`${x}<sup>2</sup> − 3${x} − 10 = 0`)}`,opts:['5 і −2','−5 і 2','5 і 2','−5 і −2'],a:0,
+  hint:`Добуток −10, сума +3.`,sol:`Добуток −10 → знаки різні; сума 3 → більший додатний. Пара 5 і 2: <b>5 і −2</b>.`},
+ {t:'mc',q:`Знайди корені рівняння ${M(`${x}<sup>2</sup> + 8${x} + 15 = 0`)}`,opts:['−3 і −5','3 і 5','−3 і 5','3 і −5'],a:0,
+  hint:`Добуток +15 — знаки однакові. Сума −8 — обидва від'ємні.`,sol:`Добуток 15, сума −8. Пара 3 і 5, обидва з мінусом: <b>−3 і −5</b>.`},
+ {t:'num',q:`Не розв'язуючи рівняння ${M(`${x}<sup>2</sup> − 11${x} + 18 = 0`)}, знайди суму його коренів.`,a:11,
+  hint:`${M(`${x1} + ${x2} = −<i>p</i>`)}. Тут <i>p</i> = −11.`,sol:`Сума коренів = −<i>p</i> = −(−11) = <b>11</b>. (Корені існують: 2 і 9.)`},
+ {t:'num',q:`Знайди добуток коренів рівняння ${M(`2${x}<sup>2</sup> − 7${x} − 4 = 0`)}.`,a:-2,
+  hint:`Для ${M(`<i>ax</i><sup>2</sup> + <i>bx</i> + <i>c</i> = 0`)} добуток = ${M(F('<i>c</i>','<i>a</i>'))}.`,sol:`${M(`${x1}·${x2} = `+F('<i>c</i>','<i>a</i>')+' = '+F('−4','2')+' = ')}<b>−2</b>.`},
+ {t:'num',q:`Для рівняння ${M(`${x}<sup>2</sup> − 6${x} + 4 = 0`)} знайди ${M(`${x1}<sup>2</sup> + ${x2}<sup>2</sup>`)}.`,a:28,
+  hint:`${M(`${x1}<sup>2</sup> + ${x2}<sup>2</sup> = (${x1} + ${x2})<sup>2</sup> − 2${x1}${x2}`)}`,sol:`Сума 6, добуток 4. ${M('6<sup>2</sup> − 2·4 = 36 − 8 = ')}<b>28</b>.`},
+ {t:'num',q:`Один із коренів рівняння ${M(`${x}<sup>2</sup> + <i>p</i>${x} − 12 = 0`)} дорівнює 3. Знайди <i>p</i>.`,a:1,
+  hint:`Спершу знайди другий корінь через добуток: ${M(`3·${x2} = −12`)}.`,sol:`${M(`${x2} = −12 : 3 = −4`)}. Сума ${M('3 + (−4) = −1 = −<i>p</i>')}, тож <b><i>p</i> = 1</b>.`},
+ {t:'mc',q:`Яке рівняння має корені 2 і −7?`,opts:[M(`${x}<sup>2</sup> + 5${x} − 14 = 0`),M(`${x}<sup>2</sup> − 5${x} − 14 = 0`),M(`${x}<sup>2</sup> + 5${x} + 14 = 0`),M(`${x}<sup>2</sup> − 9${x} − 14 = 0`)],a:0,
+  hint:`Сума коренів = −<i>p</i>, добуток = <i>q</i>.`,sol:`Сума ${M('2 + (−7) = −5')} → <i>p</i> = 5. Добуток −14 → <i>q</i> = −14. ${M(`${x}<sup>2</sup> + 5${x} − 14 = 0`)}.`},
+ {t:'num',q:`Для рівняння ${M(`${x}<sup>2</sup> − 6${x} + 3 = 0`)} знайди ${M(F('1',x1)+' + '+F('1',x2))}.`,a:2,
+  hint:`Зведи до спільного знаменника: ${M(F(`${x1} + ${x2}`,`${x1}${x2}`))}.`,sol:`Сума 6, добуток 3: ${M(F('6','3')+' = ')}<b>2</b>.`},
+ {t:'mc',q:`Знайди корені рівняння ${M(`3${x}<sup>2</sup> − 8${x} + 5 = 0`)}`,opts:[`1 і ${F('5','3')}`,`−1 і −${F('5','3')}`,`1 і −${F('5','3')}`,`3 і 5`],a:0,
+  hint:`Порахуй ${M('<i>a</i> + <i>b</i> + <i>c</i>')}. Якщо 0, то один корінь 1, другий ${M(F('<i>c</i>','<i>a</i>'))}.`,sol:`${M('3 − 8 + 5 = 0')}, отже ${M(`${x1} = 1`)}, ${M(`${x2} = `+F('5','3'))}.`},
+ {t:'num',q:`Знайди більший корінь рівняння ${M(`${x}<sup>2</sup> − ${x} − 30 = 0`)}.`,a:6,
+  hint:`Добуток −30, сума 1. Різниця пари має бути 1.`,sol:`Пари для 30: 5 і 6 (різниця 1). Сума +1 → більший додатний: корені 6 і −5. Більший — <b>6</b>.`},
+ {t:'mc',q:`Знайди корені рівняння ${M(`2${x}<sup>2</sup> − 14${x} + 24 = 0`)}`,opts:['3 і 4','−3 і −4','6 і 8','2 і 12'],a:0,
+  hint:`Спершу поділи все рівняння на 2.`,sol:`${M(`${x}<sup>2</sup> − 7${x} + 12 = 0`)}: добуток 12, сума 7 → <b>3 і 4</b>.`},
+];
+
+const MOTION=[
+ {t:'num',q:`Із двох міст, відстань між якими 54 км, одночасно назустріч виїхали два велосипедисти зі швидкостями 10 км/год і 8 км/год. Через скільки годин вони зустрінуться?`,a:3,unit:'год',
+  hint:`Назустріч швидкості <b>додаються</b>: швидкість зближення ${M('<i>v</i><sub>1</sub> + <i>v</i><sub>2</sub>')}.`,sol:`${M(F('54','10 + 8')+' = '+F('54','18')+' = ')}<b>3 год</b>.`},
+ {t:'num',q:`Автомобіль їде зі швидкістю 80 км/год і наздоганяє вантажівку, що їде зі швидкістю 60 км/год. Зараз між ними 30 км. Через скільки годин авто наздожене вантажівку?`,a:1.5,unit:'год',
+  hint:`Навздогін швидкості <b>віднімаються</b>.`,sol:`Зближення ${M('80 − 60 = 20')} км/год. ${M(F('30','20')+' = ')}<b>1,5 год</b>.`},
+ {t:'num',q:`Власна швидкість човна 12 км/год, швидкість течії 3 км/год. За скільки годин човен пропливе 45 км <b>за течією</b>?`,a:3,unit:'год',
+  hint:`За течією: ${M('<i>v</i> + <i>u</i>')}.`,sol:`${M('12 + 3 = 15')} км/год, ${M(F('45','15')+' = ')}<b>3 год</b>.`},
+ {t:'num',q:`Швидкість катера за течією 20 км/год, а проти течії 14 км/год. Знайди швидкість течії.`,a:3,unit:'км/год',
+  hint:`${M('<i>u</i> = '+F('<i>v</i><sub>за</sub> − <i>v</i><sub>проти</sub>','2'))}`,sol:`${M(F('20 − 14','2')+' = ')}<b>3 км/год</b>.`},
+ {t:'num',q:`Швидкість човна за течією 22 км/год, проти течії 16 км/год. Знайди власну швидкість човна.`,a:19,unit:'км/год',
+  hint:`${M('<i>v</i> = '+F('<i>v</i><sub>за</sub> + <i>v</i><sub>проти</sub>','2'))}`,sol:`${M(F('22 + 16','2')+' = ')}<b>19 км/год</b>.`},
+ {t:'mc',q:`Пліт проплив 12 км за 4 год. Яка швидкість течії?`,opts:['3 км/год','4 км/год','8 км/год','48 км/год'],a:0,
+  hint:`У плота немає власної швидкості — він пливе зі швидкістю течії.`,sol:`${M(F('12','4')+' = ')}<b>3 км/год</b> — це і є швидкість течії.`},
+ {t:'num',q:`Пішохід іде зі швидкістю 5 км/год. Скільки кілометрів він пройде за 36 хвилин?`,a:3,unit:'км',
+  hint:`Переведи хвилини в години: ${M('36 хв = '+F('36','60'))} год.`,sol:`${M('36 хв = 0,6 год')}, ${M('5 · 0,6 = ')}<b>3 км</b>.`},
+ {t:'num',q:`Машина їхала з міста в село зі швидкістю 60 км/год, а назад тією самою дорогою — 40 км/год. Знайди середню швидкість на всьому шляху.`,a:48,unit:'км/год',
+  hint:`Середня швидкість = весь шлях : весь час. Візьми відстань, наприклад, 120 км.`,sol:`Туди ${M(F('120','60')+' = 2')} год, назад ${M(F('120','40')+' = 3')} год. ${M(F('240','5')+' = ')}<b>48 км/год</b> (не 50!).`},
+ {t:'mc',q:`Велосипедист проїхав 60 км. Якби його швидкість була на 5 км/год більшою, він витратив би на 1 год менше. Позначивши швидкість через ${x}, яке рівняння отримаємо?`,
+  opts:[M(F('60',x)+' − '+F('60',`${x} + 5`)+' = 1'),M(F('60',`${x} + 5`)+' − '+F('60',x)+' = 1'),M(F('60',x)+' + '+F('60',`${x} + 5`)+' = 1'),M(`60${x} − 60(${x} + 5) = 1`)],a:0,
+  hint:`Час = ${M(F('<i>s</i>','<i>v</i>'))}. Від <b>більшого</b> часу віднімаємо менший, і різниця — 1 год.`,sol:`Насправді час ${M(F('60',x))}, «якби» — ${M(F('60',`${x} + 5`))} (менший). Різниця 1: ${M(F('60',x)+' − '+F('60',`${x} + 5`)+' = 1')}.`},
+ {t:'num',q:`Велосипедист проїхав 60 км. Якби його швидкість була на 5 км/год більшою, він витратив би на 1 год менше. Знайди швидкість велосипедиста.`,a:15,unit:'км/год',
+  hint:`Рівняння ${M(F('60',x)+' − '+F('60',`${x} + 5`)+' = 1')} зводиться до ${M(`${x}<sup>2</sup> + 5${x} − 300 = 0`)}. Тепер Вієта!`,sol:`${M(`${x}<sup>2</sup> + 5${x} − 300 = 0`)}: добуток −300, сума −5 → 15 і −20. Швидкість не від'ємна: <b>15 км/год</b>.`},
+ {t:'num',q:`Два потяги одночасно вирушили з однієї станції у протилежні боки зі швидкостями 70 км/год і 90 км/год. Яка відстань буде між ними через 2 год?`,a:320,unit:'км',
+  hint:`У протилежні боки швидкість віддалення ${M('<i>v</i><sub>1</sub> + <i>v</i><sub>2</sub>')}.`,sol:`${M('(70 + 90) · 2 = 160 · 2 = ')}<b>320 км</b>.`},
+ {t:'mc',q:`Човен проплив 30 км за течією за 2 год, а назад — за 3 год. Яка швидкість течії?`,opts:['2,5 км/год','5 км/год','12,5 км/год','3 км/год'],a:0,
+  hint:`Спершу знайди швидкості за течією і проти: ${M(F('30','2'))} і ${M(F('30','3'))}.`,sol:`За течією 15, проти 10. ${M('<i>u</i> = '+F('15 − 10','2')+' = ')}<b>2,5 км/год</b>.`},
+ {t:'num',q:`Моторний човен пройшов 48 км за течією і 48 км проти течії, витративши на весь шлях 7 год. Швидкість течії 2 км/год. Знайди власну швидкість човна.`,a:14,unit:'км/год',
+  hint:`${M(F('48',`${x} + 2`)+' + '+F('48',`${x} − 2`)+' = 7')}. Можна просто перевірити варіанти: ${x} = 10? 14?`,sol:`Рівняння дає ${M(`7${x}<sup>2</sup> − 96${x} − 28 = 0`)}, ${M('<i>D</i> = 100<sup>2</sup>')}, ${M(`${x} = `+F('96 + 100','14')+' = ')}<b>14</b>. Перевірка: ${M(F('48','16')+' + '+F('48','12')+' = 3 + 4 = 7')} ✓.`},
+];
+
+const SHIFTS=[
+ {id:0,name:'Ранкова зміна',tag:'Теорема Вієта',desc:'Гості приходять по ранкову каву з квадратними рівняннями. Підбирай корені через суму й добуток.',pool:()=>pick(VIETA,6)},
+ {id:1,name:'Денна зміна',tag:'Задачі на рух',desc:'Обідня година пік: назустріч, навздогін, човни й плоти. Склади таблицю v · t · s.',pool:()=>pick(MOTION,6)},
+ {id:2,name:'Вечірня зміна',tag:'Мікс',desc:'Святковий вечір: усього потроху, зокрема задачі на рух, які розв\'язуються через Вієта.',pool:()=>shuffle([...pick(VIETA,3),...pick(MOTION,3)])},
+];
+const GUESTS=['Соломія','Марко','Ярина','Тарас','Оленка','Богдан','Злата','Назар','Мирослава','Остап','Дарина','Андрій'];
+const DRINKS=[['пряничне лате','#B8763A'],['какао з маршмелоу','#7B4A2A'],['чай з корицею','#C9852E'],['гарячий шоколад','#5A3420'],['імбирний капучино','#C89A62'],['вишневий чай','#B4344A'],['карамельний раф','#D9A35B'],['м\'ятне какао','#6E8F6A']];
+const SCARF=['#0A1EF5','#FF5F57','#28C840','#FEBC2E','#548AF2','#B4344A'];
+const HAIR=['#3B2A1E','#7A4B2A','#D9A35B','#1E1E24','#A0522D'];
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pick(arr,n){return shuffle([...arr]).slice(0,n)}
+
+let S={coins:0,best:[0,0,0]};
+try{const s=JSON.parse(localStorage.getItem('cafe2roots')||'null');if(s)S=Object.assign(S,s)}catch(e){}
+function save(){try{localStorage.setItem('cafe2roots',JSON.stringify(S))}catch(e){}}
+
+let G=null; // current game
+const $=id=>document.getElementById(id);
+
+function bulbs(){const c=['#FF5F57','#FEBC2E','#28C840','#548AF2'];let h='';for(let i=0;i<18;i++){const xx=25+i*50;h+=`<ellipse cx="${xx}" cy="16" rx="4" ry="6" fill="${c[i%4]}"/>`}$('bulbs').innerHTML=h}
+function snow(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let h='';for(let i=0;i<26;i++){h+=`<i style="left:${Math.random()*100}%;animation-duration:${8+Math.random()*10}s;animation-delay:${-Math.random()*15}s;width:${4+Math.random()*5}px;height:${4+Math.random()*5}px"></i>`}$('snow').innerHTML=h}
+
+function scene(){
+ const d=S.best;const tree=d[0]>0, shelf=d[1]>0, star=d[2]>0;
+ let s=`<rect x="0" y="0" width="860" height="170" fill="#F7FAFF"/>`;
+ // window
+ s+=`<rect x="330" y="14" width="200" height="90" rx="10" fill="#E6F2FF" stroke="#A7CDFD" stroke-width="2"/><line x1="430" y1="14" x2="430" y2="104" stroke="#A7CDFD" stroke-width="2"/><line x1="330" y1="59" x2="530" y2="59" stroke="#A7CDFD" stroke-width="2"/>`;
+ for(let i=0;i<12;i++)s+=`<circle cx="${340+Math.random()*180}" cy="${20+Math.random()*80}" r="${1.5+Math.random()*2}" fill="#FFFFFF"/>`;
+ // sign
+ s+=`<rect x="40" y="18" width="230" height="44" rx="12" fill="#0A1EF5"/><text x="155" y="46" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="17" fill="#FFFFFF">Кав'ярня «Два корені»</text>`;
+ // counter
+ s+=`<rect x="0" y="120" width="860" height="50" fill="#CDE4FD"/><rect x="0" y="116" width="860" height="8" fill="#A7CDFD"/>`;
+ // coffee machine
+ s+=`<rect x="60" y="76" width="70" height="44" rx="6" fill="#4A5675"/><rect x="72" y="84" width="46" height="14" rx="3" fill="#0E1424"/><circle cx="80" cy="91" r="3" fill="#28C840"/><rect x="88" y="104" width="14" height="12" rx="2" fill="#FFFFFF"/>`;
+ // cups on counter
+ [[160,'#B8763A'],[190,'#B4344A'],[220,'#7B4A2A']].forEach(([cx,c])=>{s+=`<path d="M${cx} 100h20l-3 16h-14z" fill="#FFFFFF" stroke="#A7CDFD"/><rect x="${cx+2}" y="102" width="16" height="4" fill="${c}"/>`});
+ if(tree){s+=`<g transform="translate(700,10)"><rect x="34" y="92" width="12" height="16" fill="#7A4B2A"/><path d="M40 6 L76 92 H4 Z" fill="#1F9D55"/><path d="M40 6 L64 58 H16 Z" fill="#28C840"/>`+[[30,70,'#FF5F57'],[52,62,'#FEBC2E'],[40,44,'#548AF2'],[24,84,'#FEBC2E'],[58,82,'#FF5F57']].map(([a,b,c])=>`<circle cx="${a}" cy="${b}" r="4" fill="${c}"/>`).join('')+(star?`<path d="M40 -6l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#FEBC2E" stroke="#C98A0C"/>`:'')+`</g>`}
+ else s+=`<text x="740" y="100" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#4A5675">тут буде ялинка</text>`;
+ if(shelf){s+=`<rect x="560" y="70" width="110" height="8" rx="3" fill="#C89A62"/>`;for(let i=0;i<4;i++){const gx=572+i*26;s+=`<g transform="translate(${gx},44)"><circle cx="8" cy="6" r="6" fill="#B8763A"/><rect x="2" y="11" width="12" height="14" rx="5" fill="#B8763A"/><circle cx="6" cy="5" r="1" fill="#FFFFFF"/><circle cx="10" cy="5" r="1" fill="#FFFFFF"/><path d="M4 16h8" stroke="#FFFFFF" stroke-width="1.5"/></g>`}}
+ else s+=`<text x="615" y="66" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#4A5675">тут будуть пряники</text>`;
+ // mini garland across window if star
+ if(star){for(let i=0;i<9;i++)s+=`<circle cx="${335+i*24}" cy="${12+ (i%2)*5}" r="4" fill="${['#FF5F57','#FEBC2E','#28C840','#548AF2'][i%4]}"/>`}
+ $('scene').innerHTML=s;
+}
+
+function avatar(seed){
+ const sc=SCARF[seed%SCARF.length], hr=HAIR[(seed*3)%HAIR.length], hat=seed%2===0;
+ let s=`<circle cx="80" cy="80" r="74" fill="#E6F2FF"/>`;
+ s+=`<path d="M30 170 Q30 118 80 118 Q130 118 130 170 Z" fill="${sc}" opacity=".85"/>`;
+ s+=`<circle cx="80" cy="78" r="34" fill="#F7D7B8"/>`;
+ s+=hat?`<path d="M44 70 Q46 34 80 32 Q114 34 116 70 Z" fill="${sc}"/><rect x="42" y="64" width="76" height="12" rx="6" fill="#FFFFFF"/><circle cx="80" cy="30" r="8" fill="#FFFFFF"/>`
+       :`<path d="M46 76 Q44 40 80 40 Q116 40 114 76 Q104 56 80 56 Q56 56 46 76Z" fill="${hr}"/>`;
+ s+=`<circle cx="68" cy="82" r="3.5" fill="#0E1424"/><circle cx="92" cy="82" r="3.5" fill="#0E1424"/><circle cx="62" cy="92" r="5" fill="#FFB3B3" opacity=".6"/><circle cx="98" cy="92" r="5" fill="#FFB3B3" opacity=".6"/><path d="M72 96 Q80 102 88 96" stroke="#0E1424" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+ s+=`<path d="M50 114 Q80 128 110 114 L110 124 Q80 138 50 124Z" fill="#FFFFFF" opacity=".9"/><path d="M50 114 Q80 128 110 114" stroke="${sc}" stroke-width="3" fill="none"/>`;
+ $('avatar').innerHTML=s;
+}
+function cup(color,level){
+ const h=Math.round(34*level);
+ $('cup').innerHTML=`<path d="M52 24h6a8 8 0 0 1 0 16h-6" fill="none" stroke="#A7CDFD" stroke-width="4"/><clipPath id="cc"><path d="M12 18h42l-5 40H17z"/></clipPath><rect class="cupfill" clip-path="url(#cc)" x="10" y="${58-h}" width="46" height="${h}" fill="${color}"/><path d="M12 18h42l-5 40H17z" fill="none" stroke="#0A1EF5" stroke-width="3" stroke-linejoin="round"/>${level>=1?'<path d="M24 12q3-5 0-9M33 12q3-5 0-9M42 12q3-5 0-9" stroke="#A7CDFD" stroke-width="2.5" fill="none" stroke-linecap="round"/>':''}`;
+}
+
+function renderStart(){
+ show('start');scene();
+ $('coins').textContent=S.coins;$('starsTotal').textContent=S.best.reduce((a,b)=>a+b,0);
+ $('shiftCards').innerHTML=SHIFTS.map(sh=>`<div class="shift"><span class="tag" style="align-self:flex-start">${sh.tag}</span><h3>${sh.name}</h3><p>${sh.desc}</p>${S.best[sh.id]?`<div class="done">Найкраще: ${'★'.repeat(S.best[sh.id])}${'☆'.repeat(3-S.best[sh.id])}</div>`:''}<button class="btn" type="button" data-shift="${sh.id}" style="margin-top:auto">${S.best[sh.id]?'Зіграти ще':'Почати зміну'}</button></div>`).join('');
+ $('shiftCards').querySelectorAll('button').forEach(b=>b.onclick=()=>startShift(+b.dataset.shift));
+}
+function show(id){document.body.classList.toggle('playing',id==='play');['start','play','result'].forEach(s=>$(s).classList.toggle('hidden',s!==id));window.scrollTo({top:0,behavior:'smooth'})}
+
+function startShift(id){
+ const sh=SHIFTS[id];const tasks=sh.pool();const names=pick(GUESTS,6);
+ G={sh,tasks,names,drinks:pick(DRINKS,6),i:0,ok:0,coins:0,hints:0,res:[],seed:Math.floor(Math.random()*100)};
+ show('play');renderTask();
+}
+function renderTask(){
+ const t=G.tasks[G.i];G.used=false;G.done=false;
+ avatar(G.seed+G.i);
+ const [dr,col]=G.drinks[G.i];
+ $('gName').textContent=G.names[G.i];
+ $('gOrder').innerHTML=`Замовлення: <b>${dr}</b>`;
+ cup(col,0.12);
+ $('prog').innerHTML=G.tasks.map((_,k)=>`<span class="${k<G.i?(G.res[k]?'ok':'bad'):(k===G.i?'now':'')}"></span>`).join('');
+ $('tTag').textContent=`${G.sh.name} · гість ${G.i+1} з 6`;
+ $('tQ').innerHTML=t.q;
+ $('hintBox').classList.add('hidden');$('fb').classList.add('hidden');
+ $('nextBtn').classList.add('hidden');$('hintBtn').classList.remove('hidden');$('hintBtn').disabled=false;
+ const A=$('answer');
+ if(t.t==='mc'){
+   const order=shuffle(t.opts.map((o,k)=>k));G.order=order;
+   A.innerHTML=`<div class="opts">${order.map((k,n)=>`<button class="opt" type="button" data-k="${k}"><b class="l">${'АБВГ'[n]}</b><span>${t.opts[k]}</span></button>`).join('')}</div>`;
+   A.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k===t.a,b));
+ }else{
+   A.innerHTML=`<form class="numrow" id="numForm"><label for="numIn">Відповідь:</label><input id="numIn" inputmode="decimal" autocomplete="off" placeholder="число"><span class="unit">${t.unit||''}</span><button class="btn" type="submit">Подати</button></form><div style="color:var(--muted);font-size:13px;margin-top:6px">Десятковий дріб можна писати з комою: 1,5</div>`;
+   $('numForm').onsubmit=e=>{e.preventDefault();const v=$('numIn').value.trim().replace(',','.').replace('−','-');if(v===''||isNaN(+v)){$('numIn').focus();return}answer(Math.abs(+v-t.a)<1e-6,null)};
+   setTimeout(()=>{try{$('numIn').focus({preventScroll:true})}catch(e){}},50);
+ }
+}
+function answer(ok,btn){
+ if(G.done)return;G.done=true;const t=G.tasks[G.i];
+ if(t.t==='mc'){$('answer').querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(+b.dataset.k===t.a)b.classList.add('right')});if(!ok&&btn)btn.classList.add('wrong')}
+ else{$('numIn').disabled=true;$('numForm').querySelector('button').disabled=true}
+ const gain=ok?(G.used?6:10):0;G.coins+=gain;if(ok)G.ok++;G.res.push(ok);
+ const [dr,col]=G.drinks[G.i];cup(col,ok?1:0.45);
+ const fb=$('fb');fb.className='fb '+(ok?'ok':'bad');
+ const ans=t.t==='num'?`<div style="margin-bottom:4px">Правильна відповідь: <b>${String(t.a).replace('.',',')}${t.unit?' '+t.unit:''}</b></div>`:'';
+ fb.innerHTML=ok?`<h4>Замовлення виконано! +${gain} чайових</h4>${G.names[G.i]} отримує ${dr}.<div style="margin-top:6px"><b>Розбір:</b> ${t.sol}</div>`
+               :`<h4>Майже! Напій вийшов не таким</h4>${ans}<b>Розбір:</b> ${t.sol}`;
+ fb.classList.remove('hidden');$('hintBtn').classList.add('hidden');
+ $('nextBtn').textContent=G.i<5?'Наступний гість →':'Закрити зміну →';$('nextBtn').classList.remove('hidden');
+ $('prog').querySelectorAll('span')[G.i].className=ok?'ok':'bad';
+ setTimeout(()=>{try{$('nextBtn').focus({preventScroll:true})}catch(e){}},50);
+}
+$('hintBtn').onclick=()=>{if(G.used||G.done)return;G.used=true;G.hints++;const h=$('hintBox');h.innerHTML='<b>Підказка:</b> '+G.tasks[G.i].hint;h.classList.remove('hidden');$('hintBtn').disabled=true};
+$('nextBtn').onclick=()=>{if(G.i<5){G.i++;renderTask()}else finish()};
+$('quitBtn').onclick=()=>{renderStart()};
+$('againBtn').onclick=()=>startShift(G.sh.id);
+$('menuBtn').onclick=()=>renderStart();
+
+function finish(){
+ const stars=G.ok>=5?3:(G.ok>=3?2:1);
+ const first=!S.best[G.sh.id];
+ S.best[G.sh.id]=Math.max(S.best[G.sh.id],stars);S.coins+=G.coins;save();
+ show('result');scene();
+ $('coins').textContent=S.coins;$('starsTotal').textContent=S.best.reduce((a,b)=>a+b,0);
+ $('rTag').textContent=G.sh.name+' · '+G.sh.tag;
+ $('rTitle').textContent=G.ok===6?'Ідеальна зміна!':(G.ok>=4?'Чудова зміна!':(G.ok>=2?'Зміну закрито':'Зміна була непростою'));
+ $('rStars').innerHTML=[0,1,2].map(k=>`<svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z" fill="${k<stars?'#FEBC2E':'#E6F2FF'}" stroke="${k<stars?'#C98A0C':'#A7CDFD'}"/></svg>`).join('');
+ $('rOk').textContent=G.ok+' / 6';$('rCoins').textContent=G.coins;$('rHints').textContent=G.hints;
+ const deco=['ялинка','вітрина з пряниками','зірка на ялинку і гірлянда на вікні'][G.sh.id];
+ const tip=G.sh.id===0?'Пам\'ятай: сума коренів — з протилежним знаком, добуток — як є.':(G.sh.id===1?'Склади табличку v · t · s для кожного учасника, і рівняння складеться саме.':'Задачі на рух часто закінчуються квадратним рівнянням: тут і стане в пригоді Вієта.');
+ $('rText').innerHTML=(first?`Нова прикраса в кав'ярні: <b>${deco}</b>! `:'')+tip;
+}
+
+bulbs();snow();renderStart();
+</script>
+</body>
+</html>
